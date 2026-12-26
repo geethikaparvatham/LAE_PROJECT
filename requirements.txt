@@ -1,0 +1,8 @@
+# Slim production dependencies for Vercel Python Serverless Functions
+# (excludes scipy, pytest, httpx, and watchfiles to stay well under the 250 MB limit;
+# local development dependencies remain in backend/requirements.txt).
+fastapi>=0.115.0
+pydantic>=2.9.0
+sympy>=1.13.3
+numpy>=1.26.4
+matplotlib>=3.9.2

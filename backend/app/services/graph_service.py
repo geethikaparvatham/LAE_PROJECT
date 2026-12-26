@@ -5,6 +5,9 @@ from __future__ import annotations
 import base64
 import io
 import math
+import os
+import tempfile
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "matplotlib"))
 import matplotlib
 matplotlib.use("Agg")  # Non-interactive headless backend for server rendering.
 import matplotlib.pyplot as plt
