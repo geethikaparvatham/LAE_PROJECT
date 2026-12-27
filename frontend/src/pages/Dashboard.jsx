@@ -23,7 +23,6 @@ export default function Dashboard() {
   const {
     stats,
     history,
-    examples,
     loading,
     error,
     setError,
@@ -44,13 +43,6 @@ export default function Dashboard() {
       return
     }
     const result = await runAnalysisAndSolve(quickEq)
-    if (result) {
-      navigate('/analysis')
-    }
-  }
-
-  const handleExampleClick = async (eq) => {
-    const result = await runAnalysisAndSolve(eq)
     if (result) {
       navigate('/analysis')
     }
@@ -189,77 +181,31 @@ export default function Dashboard() {
         {stats.notApplicable > 0 && ` (${stats.notApplicable} special / not-applicable equation(s) also recorded.)`}
       </p>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-        {/* Quick Example Equations */}
-        <section className="sci-card p-6 lg:col-span-3">
-          <div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-              Example Equations
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Selecting an example sends it live to the FastAPI backend solver.
-            </p>
+      {/* Explanation of Reciprocal Equations */}
+      <section className="sci-card p-6">
+        <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+          What Is a Reciprocal Equation?
+        </h3>
+        <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p>
+            A polynomial equation <MathText latex="P(x) = 0" /> of degree <MathText latex="n" /> with{' '}
+            <MathText latex="a_0 \neq 0" /> is <strong>reciprocal (Type I)</strong> when its
+            coefficients read the same forwards and backwards:
+          </p>
+          <div className="sci-card-muted px-3 py-2 text-center text-slate-900 dark:text-slate-100">
+            <MathText latex="a_k = a_{n-k} \iff P(x) = x^n P\!\left(\frac{1}{x}\right)" block />
           </div>
-
-          <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
-            {examples.slice(0, 6).map((ex) => (
-              <div
-                key={ex.id}
-                className="flex flex-col gap-2 py-3 first:pt-1 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                      {ex.label}
-                    </span>
-                    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      {ex.category}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 truncate font-mono text-xs text-indigo-700 dark:text-indigo-300">
-                    {ex.equation}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => handleExampleClick(ex.equation)}
-                  className="btn-secondary shrink-0 px-3 py-1.5 text-xs"
-                >
-                  Run
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Explanation of Reciprocal Equations */}
-        <section className="sci-card p-6 lg:col-span-2">
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-            What Is a Reciprocal Equation?
-          </h3>
-          <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            <p>
-              A polynomial equation <MathText latex="P(x) = 0" /> of degree <MathText latex="n" /> with{' '}
-              <MathText latex="a_0 \neq 0" /> is <strong>reciprocal (Type I)</strong> when its
-              coefficients read the same forwards and backwards:
-            </p>
-            <div className="sci-card-muted px-3 py-2 text-center text-slate-900 dark:text-slate-100">
-              <MathText latex="a_k = a_{n-k} \iff P(x) = x^n P\!\left(\frac{1}{x}\right)" block />
-            </div>
-            <p>
-              If <MathText latex="a_k = -a_{n-k}" />, the equation is{' '}
-              <strong>anti-reciprocal (Type II)</strong>. In both classes, whenever{' '}
-              <MathText latex="r \neq 0" /> is a root, <MathText latex="\frac{1}{r}" /> is also a root.
-            </p>
-            <p>
-              Even-degree Type I equations reduce to half their degree via the substitution{' '}
-              <MathText latex="y = x + \frac{1}{x}" />.
-            </p>
-          </div>
-        </section>
-      </div>
+          <p>
+            If <MathText latex="a_k = -a_{n-k}" />, the equation is{' '}
+            <strong>anti-reciprocal (Type II)</strong>. In both classes, whenever{' '}
+            <MathText latex="r \neq 0" /> is a root, <MathText latex="\frac{1}{r}" /> is also a root.
+          </p>
+          <p>
+            Even-degree Type I equations reduce to half their degree via the substitution{' '}
+            <MathText latex="y = x + \frac{1}{x}" />.
+          </p>
+        </div>
+      </section>
 
       {/* Recent Session History */}
       <section className="sci-card p-6">

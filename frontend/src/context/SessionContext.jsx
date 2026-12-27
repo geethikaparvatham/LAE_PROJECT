@@ -1,10 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { FALLBACK_EXAMPLES } from '../data/demoData'
 import {
   analyzeEquation,
   checkHealth,
   extractApiError,
-  fetchExamples,
   solveEquation,
   verifyRoots,
 } from '../services/api'
@@ -40,9 +38,6 @@ export function SessionProvider({ children }) {
     const savedAnalysis = readSessionJson(ANALYSIS_STORAGE_KEY, null)
     return savedSolve?.analysis?.original_input || savedAnalysis?.original_input || ''
   })
-
-  // Input-only example strings (never fabricated results); refreshed from backend when online.
-  const [examples, setExamples] = useState(FALLBACK_EXAMPLES)
 
   const [loadingAction, setLoadingAction] = useState(null) // null | 'analyze' | 'solve' | 'verify'
   const [error, setError] = useState(null)
@@ -117,10 +112,6 @@ export function SessionProvider({ children }) {
     try {
       await checkHealth()
       setBackendStatus('online')
-      const list = await fetchExamples().catch(() => null)
-      if (Array.isArray(list) && list.length > 0) {
-        setExamples(list)
-      }
     } catch {
       setBackendStatus('offline')
     }
@@ -369,7 +360,6 @@ export function SessionProvider({ children }) {
       verificationResult,
       activeEquation,
       setActiveEquation,
-      examples,
       loading,
       loadingAction,
       error,

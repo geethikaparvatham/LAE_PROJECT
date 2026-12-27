@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  ArrowRight,
   Eraser,
   LineChart,
   ListOrdered,
@@ -11,7 +10,6 @@ import {
   SearchCheck,
   ShieldCheck,
   Sigma,
-  Sparkles,
 } from 'lucide-react'
 import { useSession } from '../context/SessionContext'
 import Alert from '../components/Alert'
@@ -35,7 +33,6 @@ export default function EquationSolver() {
     activeEquation,
     currentResult,
     lastAnalysis,
-    examples,
     loading,
     loadingAction,
     error,
@@ -98,12 +95,6 @@ export default function EquationSolver() {
     setInputValue('')
     setLocalError(null)
     clearCurrent()
-  }
-
-  const handleExample = async (eq) => {
-    setInputValue(eq)
-    setLocalError(null)
-    await analyzeOnly(eq)
   }
 
   const handleInsert = (token) => {
@@ -240,35 +231,6 @@ export default function EquationSolver() {
             <Alert variant="success">{statusMessage}</Alert>
           )}
         </form>
-
-        {/* Example Pills */}
-        <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
-          <div className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            <Sparkles className="h-3.5 w-3.5" />
-            Example Equations (Click to Analyze Live)
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {examples.map((ex) => (
-              <button
-                key={ex.id}
-                type="button"
-                disabled={loading}
-                onClick={() => handleExample(ex.equation)}
-                className="group rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-left transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    {ex.label}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600" />
-                </div>
-                <p className="mt-1 truncate font-mono text-xs text-indigo-700 dark:text-indigo-300">
-                  {ex.equation}
-                </p>
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
 
       {isStaleResult && activeSummaryAnalysis && (

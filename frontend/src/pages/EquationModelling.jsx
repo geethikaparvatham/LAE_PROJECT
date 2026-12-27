@@ -10,15 +10,6 @@ import PageHeader from '../components/PageHeader'
 import RootsTable from '../components/RootsTable'
 import StaleResultBanner from '../components/StaleResultBanner'
 
-const MODELLING_EXAMPLES = [
-  { label: 'Classic Reciprocal Form', expr: 'x^2 + 1/x^2 - 3(x + 1/x) + 4 = 0' },
-  { label: 'Unit-Circle Form', expr: 'x + 1/x = -1' },
-  { label: 'Quadratic from x + 1/x', expr: 'x + 1/x = 5/2' },
-  { label: 'Balanced Laurent Form', expr: '2x^2 + 5x + 6 + 5/x + 2/x^2 = 0' },
-  { label: 'Cubic Power Sum', expr: 'x^3 + 1/x^3 = 18' },
-  { label: 'Rational Substitution', expr: '(x + 2)/(x - 1) + (x - 1)/(x + 2) = 5/2' },
-]
-
 export default function EquationModelling() {
   const navigate = useNavigate()
   const { recordResult, analyzeOnly } = useSession()
@@ -57,11 +48,6 @@ export default function EquationModelling() {
     } finally {
       setLoading(false)
     }
-  }
-
-  const handleExample = (ex) => {
-    setExpression(ex)
-    handleSubmit(null, ex)
   }
 
   const handleAnalyzeConverted = async () => {
@@ -169,28 +155,6 @@ export default function EquationModelling() {
           )}
           {!error && statusMsg && <Alert variant="success">{statusMsg}</Alert>}
         </form>
-
-        <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Sample Modelling Expressions
-          </p>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {MODELLING_EXAMPLES.map((item) => (
-              <button
-                key={item.expr}
-                type="button"
-                disabled={loading}
-                onClick={() => handleExample(item.expr)}
-                className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-left transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 disabled:opacity-60 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-indigo-500/40"
-              >
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{item.label}</p>
-                <p className="mt-1 truncate font-mono text-xs text-indigo-700 dark:text-indigo-300">
-                  {item.expr}
-                </p>
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
 
       {isStale && result && <StaleResultBanner equationLabel={result.original_expression} />}
