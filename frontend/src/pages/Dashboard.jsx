@@ -42,7 +42,7 @@ export default function Dashboard() {
     }
     const result = await runAnalysisAndSolve(quickEq)
     if (result) {
-      navigate('/analysis')
+      navigate('/solver')
     }
   }
 
@@ -139,7 +139,7 @@ export default function Dashboard() {
                   disabled={loading}
                   onClick={async () => {
                     const res = await retryLastFailed()
-                    if (res) navigate('/analysis')
+                    if (res) navigate('/solver')
                   }}
                   className="btn-secondary shrink-0 px-3 py-1.5 text-xs"
                 >
