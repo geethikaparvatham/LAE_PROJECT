@@ -203,9 +203,6 @@ export default function Layout() {
               <h1 className="truncate text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
                 {currentTitle}
               </h1>
-              <p className="hidden truncate text-xs text-slate-500 dark:text-slate-400 sm:block">
-                Reciprocal Equation Solver and Mathematical Analysis System
-              </p>
             </div>
           </div>
 

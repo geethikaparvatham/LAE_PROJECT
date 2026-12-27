@@ -63,10 +63,10 @@ export default function StepByStepSolution() {
 
           <div className="flex shrink-0 flex-wrap gap-2 print:hidden">
             <button type="button" onClick={expandAll} className="btn-secondary px-3 py-1.5 text-xs">
-              Expand All
+              Expand
             </button>
             <button type="button" onClick={collapseAll} className="btn-secondary px-3 py-1.5 text-xs">
-              Collapse All
+              Collapse
             </button>
             <button
               type="button"
@@ -78,7 +78,7 @@ export default function StepByStepSolution() {
             </button>
             <button type="button" onClick={() => navigate('/graph')} className="btn-primary px-3 py-1.5 text-xs">
               <LineChart className="h-3.5 w-3.5" />
-              Plot Graph
+              Graph
             </button>
           </div>
         </div>

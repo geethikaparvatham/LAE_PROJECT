@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import {
   Activity,
   ArrowRight,
-  BookOpen,
   Calculator,
   Clock,
   MinusCircle,
@@ -54,13 +53,13 @@ export default function Dashboard() {
 
   const statCards = [
     {
-      label: 'Total Analyzed',
+      label: 'Total',
       value: stats.total,
       icon: Activity,
       tone: 'bg-navy-50 text-navy-700 dark:bg-indigo-500/15 dark:text-indigo-300',
     },
     {
-      label: 'Reciprocal Identified',
+      label: 'Reciprocal',
       value: stats.reciprocal,
       icon: Repeat,
       tone: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
@@ -100,25 +99,19 @@ export default function Dashboard() {
         </Alert>
       )}
 
-      {/* Welcome & Quick Solver Banner */}
+      {/* Quick Solver Card */}
       <section className="sci-card p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Analyze &amp; Solve Reciprocal Equations
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Quick Solve
           </h2>
-          <div className="flex shrink-0 flex-wrap gap-2.5">
-            <button type="button" onClick={() => navigate('/solver')} className="btn-primary">
-              <Calculator className="h-4 w-4" />
-              Open Solver
-            </button>
-            <button type="button" onClick={() => navigate('/learning')} className="btn-secondary">
-              <BookOpen className="h-4 w-4" />
-              Learning Centre
-            </button>
-          </div>
+          <button type="button" onClick={() => navigate('/solver')} className="btn-secondary shrink-0 px-3.5 py-2 text-xs">
+            <Calculator className="h-4 w-4" />
+            Open Solver
+          </button>
         </div>
 
-        <form onSubmit={handleQuickSubmit} className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+        <form onSubmit={handleQuickSubmit} className="mt-4 flex flex-col gap-2.5 sm:flex-row">
           <input
             type="text"
             value={quickEq}
@@ -166,13 +159,13 @@ export default function Dashboard() {
         ))}
       </section>
 
-      {/* Recent Session History */}
+      {/* Recent History */}
       <section className="sci-card p-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-slate-400" />
             <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-              Recent Analysis History
+              Recent History
             </h3>
           </div>
           {history.length > 0 && (

@@ -177,9 +177,6 @@ export default function EquationAnalysis() {
             <div className="pt-1 text-xl text-slate-900 dark:text-white">
               <MathText latex={analysis.standard_form_latex} block />
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Original input: <code className="font-mono">{analysis.original_input}</code>
-            </p>
           </div>
 
           <div className="flex shrink-0 flex-wrap gap-2">
@@ -258,7 +255,7 @@ export default function EquationAnalysis() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="sci-card space-y-4 p-6">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-            Classification Explanation
+            Explanation
           </h3>
           <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {analysis.explanation}
@@ -292,7 +289,7 @@ export default function EquationAnalysis() {
 
         <section className="sci-card space-y-4 p-6">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-            Mathematical Properties
+            Properties
           </h3>
           <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
             {analysis.properties.map((prop, i) => (
@@ -333,7 +330,7 @@ export default function EquationAnalysis() {
       <section className="sci-card p-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-            Coefficient Vector &amp; Symmetry Pattern
+            Coefficients &amp; Symmetry
           </h3>
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
             {analysis.symmetry_pattern}
@@ -419,7 +416,7 @@ export default function EquationAnalysis() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-              Root Verification &amp; Reciprocal Pairing
+              Root Verification
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Substitutes each root into <MathText latex="P(x)" /> and checks the residual.

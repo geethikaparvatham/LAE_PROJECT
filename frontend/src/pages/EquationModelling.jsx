@@ -169,14 +169,11 @@ export default function EquationModelling() {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Resulting Standard Polynomial
+                  Resulting Polynomial
                 </p>
                 <div className="mt-1.5 text-xl text-slate-900 dark:text-white">
                   <MathText latex={`${result.polynomial_latex} = 0`} block />
                 </div>
-                <p className="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {result.polynomial_equation}
-                </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {result.solution && (
@@ -207,7 +204,7 @@ export default function EquationModelling() {
               </div>
               <div className="sci-card-muted p-3.5">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  Excluded Domain Values
+                  Excluded Values
                 </p>
                 <div className="mt-1 text-sm">
                   {result.excluded_values_latex.length > 0 ? (
@@ -268,7 +265,7 @@ export default function EquationModelling() {
                     onClick={() => handleOpenInWorkspace('/steps')}
                     className="btn-secondary px-3 py-1.5 text-xs"
                   >
-                    Open Full Steps
+                    Steps
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                   <button
@@ -276,7 +273,7 @@ export default function EquationModelling() {
                     onClick={() => handleOpenInWorkspace('/graph')}
                     className="btn-primary px-3 py-1.5 text-xs"
                   >
-                    Plot Resulting Polynomial
+                    Graph
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
