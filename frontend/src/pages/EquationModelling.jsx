@@ -72,15 +72,8 @@ export default function EquationModelling() {
       <section className="sci-card p-6">
         <PageHeader
           icon={GitMerge}
-          title="Reciprocal & Rational Equation Modelling"
-          description={
-            <>
-              Convert relationships containing <MathText latex="1/x" />,{' '}
-              <MathText latex="x + 1/x" />, or rational fractions into standard polynomial form via{' '}
-              <code className="font-mono text-xs">POST /api/modelling/convert</code>, tracking excluded
-              domain values and extraneous roots.
-            </>
-          }
+          title="Equation Modelling"
+          description="Convert reciprocal or rational expressions into polynomial form."
         />
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
@@ -96,7 +89,7 @@ export default function EquationModelling() {
                 setExpression(e.target.value)
                 if (error) setError(null)
               }}
-              placeholder="e.g. x + 1/x = -1"
+              placeholder="Enter reciprocal or rational expression..."
               className="sci-input font-mono text-base"
               disabled={loading}
               autoComplete="off"

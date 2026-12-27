@@ -60,7 +60,7 @@ export default function EquationSolver() {
   const validateClientSide = (raw) => {
     const trimmed = raw.trim()
     if (!trimmed) {
-      return 'Please enter a polynomial equation (for example: x^4 + 2x^3 + 3x^2 + 2x + 1 = 0).'
+      return 'Please enter a polynomial equation.'
     }
     if (trimmed.length > 500) {
       return 'Equation is too long. Please keep it under 500 characters.'
@@ -109,20 +109,11 @@ export default function EquationSolver() {
     <div className="space-y-6">
       {/* Input Panel */}
       <section className="sci-card p-6">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-              Polynomial Equation Input
-            </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Enter a polynomial in <code className="font-mono text-xs">x</code>, click{' '}
-              <strong>Analyze</strong> to classify symmetry or <strong>Solve</strong> for roots and full steps.
-            </p>
-          </div>
-          <span className="text-xs text-slate-400 dark:text-slate-500">Supports degree up to 20</span>
-        </div>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          Equation Solver
+        </h2>
 
-        <form onSubmit={handleAnalyze} className="mt-5 space-y-4" noValidate>
+        <form onSubmit={handleAnalyze} className="mt-4 space-y-4" noValidate>
           <div>
             <label htmlFor="equation-input" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
               Equation
@@ -136,7 +127,7 @@ export default function EquationSolver() {
                 if (localError) setLocalError(null)
                 if (error) setError(null)
               }}
-              placeholder="e.g. x^4 + 2x^3 + 3x^2 + 2x + 1 = 0"
+              placeholder="Enter polynomial equation..."
               className="sci-input font-mono text-base"
               disabled={loading}
               autoComplete="off"

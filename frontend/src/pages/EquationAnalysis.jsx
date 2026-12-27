@@ -116,7 +116,7 @@ export default function EquationAnalysis() {
       .map((s) => s.trim())
       .filter(Boolean)
     if (parts.length === 0) {
-      setCandidateError('Enter one or more comma-separated candidate roots (e.g. -1, -1/2 + sqrt(3)*i/2).')
+      setCandidateError('Enter one or more comma-separated candidate roots.')
       return
     }
     setCandidateError(null)
@@ -422,8 +422,7 @@ export default function EquationAnalysis() {
               Root Verification &amp; Reciprocal Pairing
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Substitutes each root into <MathText latex="P(x)" /> via{' '}
-              <code className="font-mono">POST /api/verification/verify</code>.
+              Substitutes each root into <MathText latex="P(x)" /> and checks the residual.
             </p>
           </div>
           <button
@@ -466,7 +465,7 @@ export default function EquationAnalysis() {
               setCandidateInput(e.target.value)
               if (candidateError) setCandidateError(null)
             }}
-            placeholder="Test candidate root(s), comma-separated: e.g. -1, -1/2 + sqrt(3)*i/2"
+            placeholder="Enter candidate roots (comma-separated)..."
             className="sci-input flex-1 font-mono text-xs"
             disabled={loading}
             aria-label="Candidate roots to verify"

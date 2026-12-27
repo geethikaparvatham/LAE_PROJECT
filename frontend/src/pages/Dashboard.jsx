@@ -15,7 +15,6 @@ import {
 import { useSession } from '../context/SessionContext'
 import Alert from '../components/Alert'
 import { ClassificationBadge } from '../components/Badge'
-import MathText from '../components/MathText'
 import StatCard from '../components/StatCard'
 
 export default function Dashboard() {
@@ -102,21 +101,11 @@ export default function Dashboard() {
       )}
 
       {/* Welcome & Quick Solver Banner */}
-      <section className="sci-card p-6 sm:p-7">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
-              Academic Mathematics Workbench
-            </p>
-            <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Analyze &amp; Solve Reciprocal Equations
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Classify polynomial symmetry symbolically, apply valid{' '}
-              <MathText latex="y = x + \frac{1}{x}" /> transformations, verify every root residual,
-              and inspect real and complex roots visually.
-            </p>
-          </div>
+      <section className="sci-card p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Analyze &amp; Solve Reciprocal Equations
+          </h2>
           <div className="flex shrink-0 flex-wrap gap-2.5">
             <button type="button" onClick={() => navigate('/solver')} className="btn-primary">
               <Calculator className="h-4 w-4" />
@@ -129,7 +118,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <form onSubmit={handleQuickSubmit} className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+        <form onSubmit={handleQuickSubmit} className="mt-5 flex flex-col gap-2.5 sm:flex-row">
           <input
             type="text"
             value={quickEq}
@@ -137,7 +126,7 @@ export default function Dashboard() {
               setQuickEq(e.target.value)
               if (error) setError(null)
             }}
-            placeholder="Quick input, e.g. x^4 + 2x^3 + 3x^2 + 2x + 1 = 0"
+            placeholder="Enter polynomial equation..."
             className="sci-input flex-1 font-mono"
             aria-label="Quick polynomial equation input"
             disabled={loading}
@@ -176,36 +165,6 @@ export default function Dashboard() {
           <StatCard key={card.label} {...card} />
         ))}
       </section>
-      <p className="-mt-4 text-xs text-slate-500 dark:text-slate-400">
-        Counts reflect live equations actually analyzed by the backend during this browser session.
-        {stats.notApplicable > 0 && ` (${stats.notApplicable} special / not-applicable equation(s) also recorded.)`}
-      </p>
-
-      {/* Explanation of Reciprocal Equations */}
-      <section className="sci-card p-6">
-        <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-          What Is a Reciprocal Equation?
-        </h3>
-        <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          <p>
-            A polynomial equation <MathText latex="P(x) = 0" /> of degree <MathText latex="n" /> with{' '}
-            <MathText latex="a_0 \neq 0" /> is <strong>reciprocal (Type I)</strong> when its
-            coefficients read the same forwards and backwards:
-          </p>
-          <div className="sci-card-muted px-3 py-2 text-center text-slate-900 dark:text-slate-100">
-            <MathText latex="a_k = a_{n-k} \iff P(x) = x^n P\!\left(\frac{1}{x}\right)" block />
-          </div>
-          <p>
-            If <MathText latex="a_k = -a_{n-k}" />, the equation is{' '}
-            <strong>anti-reciprocal (Type II)</strong>. In both classes, whenever{' '}
-            <MathText latex="r \neq 0" /> is a root, <MathText latex="\frac{1}{r}" /> is also a root.
-          </p>
-          <p>
-            Even-degree Type I equations reduce to half their degree via the substitution{' '}
-            <MathText latex="y = x + \frac{1}{x}" />.
-          </p>
-        </div>
-      </section>
 
       {/* Recent Session History */}
       <section className="sci-card p-6">
@@ -226,7 +185,7 @@ export default function Dashboard() {
 
         {history.length === 0 ? (
           <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
-            No live equations analyzed yet in this session. Run an equation above or open the Equation Solver to begin.
+            No equations analyzed yet.
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto">

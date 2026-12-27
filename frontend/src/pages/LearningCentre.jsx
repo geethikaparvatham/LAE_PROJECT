@@ -1,7 +1,4 @@
-import { useNavigate } from 'react-router-dom'
-import { ArrowRight, BookOpen } from 'lucide-react'
-import { useSession } from '../context/SessionContext'
-import Alert from '../components/Alert'
+import { BookOpen } from 'lucide-react'
 import MathText from '../components/MathText'
 import PageHeader from '../components/PageHeader'
 
@@ -24,65 +21,15 @@ const POWER_SUM_ROWS = [
   },
 ]
 
-const WORKED_EXAMPLES = [
-  {
-    title: 'Example 1: Even-Degree Type I Reciprocal',
-    equation: 'x^4 + 2x^3 + 3x^2 + 2x + 1 = 0',
-    classification: 'Type I Reciprocal (even degree 4)',
-    steps: [
-      'a_4=1=a_0, \\; a_3=2=a_1, \\; a_2=3 \\implies \\text{reciprocal}.',
-      '\\text{Divide by } x^2: \\; \\left(x^2 + \\frac{1}{x^2}\\right) + 2\\left(x + \\frac{1}{x}\\right) + 3 = 0.',
-      '\\text{Substitute } y = x + \\frac{1}{x}: \\; (y^2 - 2) + 2y + 3 = 0 \\implies y^2 + 2y + 1 = 0.',
-      '(y+1)^2 = 0 \\implies y = -1 \\;(\\text{multiplicity } 2).',
-      'x + \\frac{1}{x} = -1 \\implies x^2 + x + 1 = 0 \\implies x = \\frac{-1 \\pm i\\sqrt{3}}{2} \\;(\\text{each mult. } 2).',
-    ],
-  },
-  {
-    title: 'Example 2: Odd-Degree Type I Reciprocal',
-    equation: 'x^3 + 2x^2 + 2x + 1 = 0',
-    classification: 'Type I Reciprocal (odd degree 3)',
-    steps: [
-      '\\text{Odd degree with } a_k = a_{n-k} \\implies x = -1 \\text{ is guaranteed to be a root.}',
-      '\\text{Divide by } (x+1): \\; x^3 + 2x^2 + 2x + 1 = (x+1)(x^2 + x + 1).',
-      '\\text{Solve } x^2 + x + 1 = 0 \\implies x = \\frac{-1 \\pm i\\sqrt{3}}{2}.',
-      '\\text{Notice } \\left(\\frac{-1 + i\\sqrt{3}}{2}\\right)\\left(\\frac{-1 - i\\sqrt{3}}{2}\\right) = 1 \\text{ (reciprocal pair)}.',
-    ],
-  },
-  {
-    title: 'Example 3: Even-Degree Type II Anti-Reciprocal',
-    equation: 'x^4 - 1 = 0',
-    classification: 'Type II Anti-Reciprocal (even degree 4)',
-    steps: [
-      '\\text{Coefficients } [1, 0, 0, 0, -1] \\text{ satisfy } a_k = -a_{n-k} \\text{ and } a_2 = 0.',
-      '\\text{Guaranteed roots: } x = 1 \\text{ and } x = -1 \\text{, so factor out } (x^2 - 1).',
-      'x^4 - 1 = (x^2 - 1)(x^2 + 1) = 0.',
-      '\\text{Roots: } x = 1, -1, i, -i \\text{ (all lie on } |z| = 1\\text{)}.',
-    ],
-  },
-]
-
 export default function LearningCentre() {
-  const navigate = useNavigate()
-  const { runAnalysisAndSolve, loading, error } = useSession()
-
-  const handleTryInSolver = async (eq) => {
-    const res = await runAnalysisAndSolve(eq)
-    if (res) navigate('/steps')
-  }
-
   return (
     <div className="space-y-6">
       <section className="sci-card p-6">
         <PageHeader
           icon={BookOpen}
-          title="Learning Centre: Theory of Reciprocal Equations"
-          description="Concise academic notes, formal definitions, symmetry criteria, and worked derivations."
+          title="Learning Centre"
+          description="Definitions, symmetry rules, and substitution identities."
         />
-        {error && (
-          <Alert variant="error" className="mt-4">
-            {error}
-          </Alert>
-        )}
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -225,52 +172,9 @@ export default function LearningCentre() {
         </div>
 
         <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          After finding each root <MathText latex="y_i" />, recover the original roots by solving the
-          quadratic equation <MathText latex="x^2 - y_i x + 1 = 0" />.
+          After finding each root <MathText latex="y_i" />, solve{' '}
+          <MathText latex="x^2 - y_i x + 1 = 0" /> to recover <MathText latex="x" />.
         </p>
-      </section>
-
-      {/* 7. Worked Examples */}
-      <section className="space-y-4">
-        <h3 className="text-base font-semibold text-slate-900 dark:text-white">
-          7. Step-by-Step Worked Examples
-        </h3>
-        <div className="grid grid-cols-1 gap-4">
-          {WORKED_EXAMPLES.map((ex) => (
-            <article key={ex.equation} className="sci-card p-6 space-y-3">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">{ex.title}</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{ex.classification}</p>
-                  <div className="mt-1.5 text-base">
-                    <MathText latex={ex.equation.replace(/\^(\d+)/g, '^{$1}')} />
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={() => handleTryInSolver(ex.equation)}
-                  className="btn-secondary shrink-0 px-3 py-1.5 text-xs"
-                >
-                  Run Live in Solver
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <ol className="space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-                {ex.steps.map((s, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      {idx + 1}
-                    </span>
-                    <div className="min-w-0 overflow-x-auto">
-                      <MathText latex={s} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </article>
-          ))}
-        </div>
       </section>
     </div>
   )
