@@ -390,7 +390,6 @@ export function SessionProvider({ children }) {
       lastAnalysis,
       verificationResult,
       activeEquation,
-      examples,
       loading,
       loadingAction,
       error,
